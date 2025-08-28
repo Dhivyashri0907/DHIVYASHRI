@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OOP in Java Quiz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      max-width: 600px;
+    }
+    h1 {
+      text-align: center;
+    }
+    .question {
+      margin-bottom: 20px;
+    }
+    .question p {
+      font-weight: bold;
+    }
+    button {
+      display: block;
+      margin: 20px auto;
+      padding: 10px 20px;
+      font-size: 16px;
+    }
+    #result {
+      font-weight: bold;
+      font-size: 18px;
+      text-align: center;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>OOP in Java Quiz</h1>
+
+  <form id="quizForm">
+
+    <div class="question">
+      <p>1. What is the main purpose of encapsulation in Java?</p>
+      <label><input type="radio" name="q1" value="b" /> a) To inherit properties from a superclass</label><br />
+      <label><input type="radio" name="q1" value="b" /> b) To hide the internal state and require all interaction to be performed through an object's methods</label><br />
+      <label><input type="radio" name="q1" value="c" /> c) To allow multiple classes to have the same method names</label><br />
+      <label><input type="radio" name="q1" value="d" /> d) To enable an object to take many forms</label>
+    </div>
+
+    <div class="question">
+      <p>2. Which keyword is used to create a subclass in Java?</p>
+      <label><input type="radio" name="q2" value="a" /> a) extends</label><br />
+      <label><input type="radio" name="q2" value="b" /> b) implements</label><br />
+      <label><input type="radio" name="q2" value="c" /> c) super</label><br />
+      <label><input type="radio" name="q2" value="d" /> d) this</label>
+    </div>
+
+    <div class="question">
+      <p>3. What is polymorphism in Java?</p>
+      <label><input type="radio" name="q3" value="a" /> a) Ability of a class to have multiple constructors</label><br />
+      <label><input type="radio" name="q3" value="b" /> b) Ability of an object to take many forms</label><br />
+      <label><input type="radio" name="q3" value="c" /> c) Process of hiding data members</label><br />
+      <label><input type="radio" name="q3" value="d" /> d) Restriction of access to methods</label>
+    </div>
+
+    <div class="question">
+      <p>4. Which of the following is true about an abstract class in Java?</p>
+      <label><input type="radio" name="q4" value="a" /> a) It can be instantiated directly</label><br />
+      <label><input type="radio" name="q4" value="b" /> b) It may contain abstract methods (methods without a body)</label><br />
+      <label><input type="radio" name="q4" value="c" /> c) It cannot have constructors</label><br />
+      <label><input type="radio" name="q4" value="d" /> d) It must implement all methods of an interface</label>
+    </div>
+
+    <div class="question">
+      <p>5. What does the <code>super</code> keyword refer to in Java?</p>
+      <label><input type="radio" name="q5" value="a" /> a) It refers to the current object</label><br />
+      <label><input type="radio" name="q5" value="b" /> b) It refers to the superclass of the current class</label><br />
+      <label><input type="radio" name="q5" value="c" /> c) It is used to declare a method as overridden</label><br />
+      <label><input type="radio" name="q5" value="d" /> d) It is used to call a static method</label>
+    </div>
+
+    <button type="button" onclick="checkAnswers()">Submit</button>
+  </form>
+
+  <div id="result"></div>
+
+  <script>
+    const answers = {
+      q1: 'b',
+      q2: 'a',
+      q3: 'b',
+      q4: 'b',
+      q5: 'b'
+    };
+
+    function checkAnswers() {
+      let score = 0;
+      const total = Object.keys(answers).length;
+      const form = document.forms['quizForm'];
+
+      for (const q in answers) {
+        const selected = form[q].value;
+        if (selected === answers[q]) {
+          score++;
+        }
+      }
+
+      const resultDiv = document.getElementById('result');
+      resultDiv.textContent = `You scored ${score} out of ${total}`;
+    }
+  </script>
+
+</body>
+</html>
